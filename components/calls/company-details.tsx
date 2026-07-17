@@ -6,12 +6,13 @@ type CompanyDetailsProps = {
   notes: string;
   nextFollowUp: string;
   saved: boolean;
+  onCall: () => void;
   onNotesChange: (notes: string) => void;
   onFollowUpChange: (date: string) => void;
   onSave: () => void;
 };
 
-export function CompanyDetails({ account, notes, nextFollowUp, saved, onNotesChange, onFollowUpChange, onSave }: CompanyDetailsProps) {
+export function CompanyDetails({ account, notes, nextFollowUp, saved, onCall, onNotesChange, onFollowUpChange, onSave }: CompanyDetailsProps) {
   return (
     <section className="flex min-h-[720px] flex-col bg-white px-8 py-10 sm:px-11 xl:h-full xl:min-h-0 xl:overflow-y-auto 2xl:px-14" aria-labelledby="company-name">
       <div>
@@ -80,10 +81,10 @@ export function CompanyDetails({ account, notes, nextFollowUp, saved, onNotesCha
         </label>
 
         <div className="flex flex-wrap items-center gap-3">
-          <a href={`tel:${account.phone}`} className="inline-flex h-12 items-center justify-center gap-2.5 rounded-full border border-black/[0.065] bg-white px-6 text-[13px] font-semibold text-[#3d4044] transition-all hover:bg-[#f5f5f3] hover:shadow-sm">
+          <button type="button" onClick={onCall} className="inline-flex h-12 items-center justify-center gap-2.5 rounded-full border border-black/[0.065] bg-white px-6 text-[13px] font-semibold text-[#3d4044] transition-all hover:bg-[#f5f5f3] hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2482df]">
             <Phone className="size-4" strokeWidth={1.9} aria-hidden="true" />
             Call
-          </a>
+          </button>
           <a href={`mailto:${account.email}`} className="inline-flex h-12 items-center justify-center gap-2.5 rounded-full border border-black/[0.065] bg-white px-6 text-[13px] font-semibold text-[#3d4044] transition-all hover:bg-[#f5f5f3] hover:shadow-sm">
             <Mail className="size-4" strokeWidth={1.9} aria-hidden="true" />
             Email
